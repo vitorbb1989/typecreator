@@ -1,0 +1,49 @@
+flowName: Fluxo de Exemplo Typebot
+blocks:
+  - name: BoasVindas
+    type: text
+    content:
+      text: |
+        Olá! Eu sou o assistente Manus.
+        Vamos começar o seu cadastro.
+  
+  - name: PerguntaNome
+    type: input
+    content:
+      text: Qual é o seu nome completo?
+      variable: nome_completo
+      inputType: text
+
+  - name: PerguntaIdade
+    type: input
+    content:
+      text: Qual é a sua idade?
+      variable: idade
+      inputType: number
+
+  - name: ValidarIdade
+    type: condition
+    content:
+      condition: '{{idade}} >= 18'
+    connections:
+      - MaiorIdade
+      - MenorIdade # Conexão 0 (True) e Conexão 1 (False)
+
+  - name: MaiorIdade
+    type: text
+    content:
+      text: Que ótimo, {{nome_completo}}! Você é maior de idade.
+    connections:
+      - Fim
+
+  - name: MenorIdade
+    type: text
+    content:
+      text: Entendido, {{nome_completo}}. Você é menor de idade.
+    connections:
+      - Fim
+
+  - name: Fim
+    type: text
+    content:
+      text: Fim do fluxo. Obrigado por usar o Typebot Flow Generator!
